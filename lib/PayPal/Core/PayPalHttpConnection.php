@@ -188,7 +188,9 @@ class PayPalHttpConnection
                 curl_error($ch),
                 curl_errno($ch)
             );
-            curl_close($ch);
+            if (PHP_VERSION_ID < 80000) {
+                curl_close($ch);
+            }
             throw $ex;
         }
 
@@ -200,7 +202,9 @@ class PayPalHttpConnection
         $this->logger->debug("Response Headers\t: " . $this->implodeArray($this->responseHeaders));
 
         //Close the curl request
-        curl_close($ch);
+        if (PHP_VERSION_ID < 80000) {
+            curl_close($ch);
+        }
 
         //More Exceptions based on HttpStatus Code
         if ($httpStatus < 200 || $httpStatus >= 300) {

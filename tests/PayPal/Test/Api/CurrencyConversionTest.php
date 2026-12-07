@@ -72,12 +72,10 @@ class CurrencyConversionTest extends TestCase
         $this->assertEquals($obj->getLinks(), LinksTest::getObject());
     }
 
-    /**
-     * @expectedException \InvalidArgumentException
-     * @expectedExceptionMessage WebUrl is not a fully qualified URL
-     */
     public function testUrlValidationForWebUrl()
     {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('WebUrl is not a fully qualified URL');
         $obj = new CurrencyConversion();
         $obj->setWebUrl(null);
     }

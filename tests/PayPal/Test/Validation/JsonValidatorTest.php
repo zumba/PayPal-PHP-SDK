@@ -40,10 +40,10 @@ class JsonValidatorTest extends TestCase
     /**
      *
      * @dataProvider invalidProvider
-     * @expectedException \InvalidArgumentException
      */
     public function testInvalidJson($input)
     {
+        $this->expectException(\InvalidArgumentException::class);
         JsonValidator::validate($input);
     }
 

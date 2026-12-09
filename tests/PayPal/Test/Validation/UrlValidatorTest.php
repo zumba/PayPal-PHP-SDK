@@ -46,10 +46,10 @@ class UrlValidatorTest extends TestCase
     /**
      *
      * @dataProvider invalidProvider
-     * @expectedException \InvalidArgumentException
      */
     public function testValidateException($input)
     {
+        $this->expectException(\InvalidArgumentException::class);
         UrlValidator::validate($input, "Test Value");
     }
 }

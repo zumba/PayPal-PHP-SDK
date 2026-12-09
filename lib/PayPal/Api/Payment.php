@@ -553,7 +553,9 @@ class Payment extends PayPalResourceModel
 	public function getToken()
 	{
 		$parameter_name = "token";
-		parse_str(parse_url($this->getApprovalLink(), PHP_URL_QUERY), $query);
+		$approvalLink = $this->getApprovalLink();
+		$queryString = parse_url($approvalLink !== null ? $approvalLink : '', PHP_URL_QUERY);
+		parse_str($queryString !== null && $queryString !== false ? $queryString : '', $query);
 		return !isset($query[$parameter_name]) ? null : $query[$parameter_name];
 	}
 	
